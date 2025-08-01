@@ -1,0 +1,123 @@
+Build a web-based offline AI assistant named SmartSpec AI (codename: SpecTacular.AI) that automates software test case generation from Software Requirements Specification (SRS) documents using Transformer-based semantic search. The project must follow a clean separation of concerns between frontend and backend, operate fully offline, and support intelligent, context-aware test case creation through query interaction.
+
+🔧 Functional Requirements:
+Upload two PDF files:
+
+One SRS document
+
+One previously generated test case file (optional, for comparison)
+
+Extract and chunk content from uploaded SRS using NLP.
+
+Use Transformer models (e.g., Sentence-BERT) and FAISS for semantic search.
+
+Auto-generate new test cases based on SRS content and interactive queries.
+
+Detect new test cases (using unique IDs) that are not present in the uploaded test case file.
+
+Append only new test cases to the existing ones.
+
+Output a combined downloadable PDF of updated test cases.
+
+🧠 AI Capabilities:
+Transformer-based context matching for relevant requirement identification.
+
+Query-based test case generation using intelligent prompt templates.
+
+Enhanced classification (positive, negative, edge cases) of generated test cases.
+
+💻 Tech Stack:
+Frontend: Plain HTML + Tailwind CSS (neat, simple interface)
+
+Backend: Flask (Python), fully modular with offline support
+
+NLP Tools: sentence-transformers, PyMuPDF, FAISS, reportlab
+
+🏗️ System Architecture Highlights:
+Clear separation between:
+
+Document Processing
+
+Semantic Search
+
+Test Case Generation
+
+PDF Output Pipeline
+
+All logic must execute offline—no external API calls or cloud dependencies.
+
+Let me know if you’d like this reformatted as a README, project proposal, or architecture diagram.
+
+
+
+
+
+
+
+
+You said:
+have to add traceablity matrix and mapping of test cases and validation of test cases .test cases should generate for the query they have asked add thses in new para  
+
+
+ChatGPT said:
+Sure! Here's the updated SpecTacular.AI project prompt with your new requirements added in a dedicated paragraph:
+
+🔍 Prompt for SpecTacular.AI Project
+Build a web-based offline AI assistant named SmartSpec AI (codename: SpecTacular.AI) that automates software test case generation from Software Requirements Specification (SRS) documents using Transformer-based semantic search. The project must follow a clean separation of concerns between frontend and backend, operate fully offline, and support intelligent, context-aware test case creation through query interaction.
+
+🔧 Functional Requirements:
+Upload two PDF files:
+
+One SRS document
+
+One previously generated test case file (optional, for comparison)
+
+Extract and chunk content from uploaded SRS using NLP.
+
+Use Transformer models (e.g., Sentence-BERT) and FAISS for semantic search.
+
+Auto-generate new test cases based on SRS content and interactive queries.
+
+Detect new test cases (using unique IDs) that are not present in the uploaded test case file.
+
+Append only new test cases to the existing ones.
+
+Output a combined downloadable PDF of updated test cases.
+
+🧠 AI Capabilities:
+Transformer-based context matching for relevant requirement identification.
+
+Query-based test case generation using intelligent prompt templates.
+
+Enhanced classification (positive, negative, edge cases) of generated test cases.
+
+📋 Additional Features:
+Include a Traceability Matrix to map each SRS requirement to its corresponding test cases for full coverage verification.
+
+Enable mapping of test cases to functional and non-functional requirements.
+
+Ensure validation of generated test cases by checking consistency, uniqueness, and alignment with the query and original SRS content.
+
+Test cases should be generated specifically for the query the user asks, ensuring precise and contextual results.
+
+💻 Tech Stack:
+Frontend: Plain HTML + Tailwind CSS (neat, simple interface)
+
+Backend: Flask (Python), fully modular with offline support
+
+NLP Tools: sentence-transformers, PyMuPDF, FAISS, reportlab
+
+🏗️ System Architecture Highlights:
+Clear separation between:
+
+Document Processing
+
+Semantic Search
+
+Test Case Generation
+
+PDF Output Pipeline
+
+Traceability and Validation Layer
+
+All logic must execute offline—no external API calls or cloud dependencies.

@@ -1,0 +1,78 @@
+Build an intelligent, web-based offline AI system called SmartSpec AI (codename: SpecTacular.AI), inspired by the "Transformer-Based AI Test Case Generator" project by CEMILAC (DRDO).
+
+The assistant should:
+
+Take dual inputs from the user: a PDF SRS document and an existing JSON test case file.
+
+Use a Transformer-based encoder to parse and embed document content into vector form.
+
+Employ FAISS for semantic similarity search.
+
+Allow users to input natural language queries (e.g., "How is the user authenticated?") and generate test cases using a trained Transformer decoder, adhering to a Retrieval-Augmented Generation (RAG) pattern.
+
+Compare generated test cases with previously uploaded ones based on unique Test Case IDs, avoiding duplicates.
+
+Output and download a merged JSON of new and old test cases (optionally support PDF export).
+
+Run fully offline, with no reliance on external APIs or cloud services.
+
+The frontend should be simple and responsive using HTML + Tailwind CSS, including:
+
+Dual file upload panel
+
+Input box for test case query
+
+Display of generated test cases
+
+Download button for final output
+
+The backend should use:
+
+Flask (Python)
+
+SentenceTransformers or custom Transformer encoder
+
+FAISS for vector indexing
+
+PyPDF2 or pdfminer.six for PDF parsing
+
+Custom-built Transformer decoder (PyTorch) as demonstrated in the CEMILAC project
+
+JSON utilities for test case handling
+
+Reference architecture must be drawn from the uploaded CEMILAC project report, including:
+
+Encoder/Decoder model flow
+
+Positional encoding
+
+Multi-head self-attention
+
+Preprocessing steps like tokenization, chunking, and masking
+
+Storage in FAISS
+
+Decoder-based test case generation (auto-regressive)
+
+Ensure:
+
+Modular code (separate folders for src/, utils/, web/, data/, etc.)
+
+Offline virtual environment setup with all packages pre-installed
+
+Data privacy and zero dependency on internet ├── app.py ← Main Flask server
+├── main.py ← CLI-based document processor
+├── requirements.txt ← Required Python dependencies
+├── web/
+│ └── index.html ← Frontend HTML page (uploads PDF and sends query)
+├── data/
+│ └── [auto-saved PDFs here]
+├── models/ ← (Optional) Locally downloaded SentenceTransformer
+├── src/ ← Core logic of the application
+├── preprocessing.py ← PDF extraction, cleaning, chunking
+├── encoder.py ← Transformer-based encoder model
+├── decoder.py ← Transformer-based decoder model
+├── semantic_search.py ← FAISS-based document search
+├── training.py ← Model training loop and optimizer
+├── vocabulary.py ← Text-to-ID vocabulary tokenizer
+└── interactive_qa.py ← CLI-based query/answer loop4.2 Functional
